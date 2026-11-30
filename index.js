@@ -32,11 +32,20 @@ app.set("view engine", "pug");
 // top-level middlewares
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:3001", "https://localhost:9000", "https://petpet-shop-fronted.zeabur.app", "https://petpet-shop-admin.zeabur.app", "http://127.0.0.1:5173", "http://localhost:5173"],
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "https://localhost:9000",
+      "https://petpet-shop-fronted.zeabur.app",
+      "https://petpet-shop-admin.zeabur.app",
+      "http://127.0.0.1:5173",
+      "http://localhost:5173",
+      "https://petpetshopfronted-production.up.railway.app/",
+    ],
     // origin: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
-  })
+  }),
 );
 
 app.use(logger("dev"));
@@ -70,18 +79,17 @@ app.use(
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       maxAge: 1000 * 60 * 60 * 2, // 2 hours
     },
-  })
+  }),
 );
 
 // 定義路由處理器
-app.head('/', (req, res) => {
-  res.status(200).send('Hello from HEAD /');
+app.head("/", (req, res) => {
+  res.status(200).send("Hello from HEAD /");
 });
 
 // 自訂頂層 middleware
 
 app.use((req, res, next) => {
-
   // 取得某一個 http header(express request.get())
   const auther = req.get("Authorization");
   // 查看是否有"Bearer "，有的話就切掉
@@ -110,7 +118,6 @@ app.use("/coupon-show", couponShowRouter);
 app.use("/coupon-list", couponListRouter);
 app.use("/coupon-list/coupon-use", couponListUseRouter);
 app.use("/member", membercenterRouter);
-
 
 app.post("/login", async (req, res) => {
   const output = {
@@ -163,7 +170,12 @@ app.post("/login", async (req, res) => {
 app.get("/auth/check", (req, res) => {
   const user = req.session?.user;
   if (!user?.sid) return res.status(401).json({ success: false, code: 401 });
-  return res.json({ success: true, code: 200, sid: user.sid, account: user.account });
+  return res.json({
+    success: true,
+    code: 200,
+    sid: user.sid,
+    account: user.account,
+  });
 });
 
 app.post("/logout", (req, res) => {
@@ -190,7 +202,7 @@ app.use((req, res) => {
   res.status(404).send(`<h1>你迷路了嗎</h1>`);
 });
 
-const port = process.env.PORT || 3002
+const port = process.env.PORT || 3002;
 // const port = process.env.port || 3002;
 
 app.listen(port, () => {

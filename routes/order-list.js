@@ -438,6 +438,8 @@ router.get("/payment/create/:oid", async (req, res) => {
       ReturnURL: `${HOST}/order-list/payment/return`, // real outcome to backend
       ClientBackURL: `https://petpet-shop-fronted.zeabur.app/cart/OrderSteps/paymentStatus`, // success outcome to frontend
       OrderResultURL: `https://petpet-shop-fronted.zeabur.app/cart/OrderSteps/paymentStatus`, // failed outcome to frontend
+      // ClientBackURL: `https://petpetshopfronted-production.up.railway.app/cart/OrderSteps/paymentStatus`, // success outcome to frontend
+      // OrderResultURL: `https://petpetshopfronted-production.up.railway.app/cart/OrderSteps/paymentStatus`, // failed outcome to frontend
       CustomField1: String(oid),
     };
 
