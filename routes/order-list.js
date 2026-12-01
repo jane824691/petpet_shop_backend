@@ -436,10 +436,8 @@ router.get("/payment/create/:oid", async (req, res) => {
       TradeDesc: '測試商品訂單',
       ItemName: '測試商品等',
       ReturnURL: `${HOST}/order-list/payment/return`, // real outcome to backend
-      ClientBackURL: `https://petpet-shop-fronted.zeabur.app/cart/OrderSteps/paymentStatus`, // success outcome to frontend
-      OrderResultURL: `https://petpet-shop-fronted.zeabur.app/cart/OrderSteps/paymentStatus`, // failed outcome to frontend
-      // ClientBackURL: `https://petpetshopfronted-production.up.railway.app/cart/OrderSteps/paymentStatus`, // success outcome to frontend
-      // OrderResultURL: `https://petpetshopfronted-production.up.railway.app/cart/OrderSteps/paymentStatus`, // failed outcome to frontend
+      ClientBackURL: `https://petpetshopbackend-production.up.railway.app/cart/OrderSteps/paymentStatus`, // 成功, 使用者回前端
+      OrderResultURL: `https://petpetshopbackend-production.up.railway.app/cart/OrderSteps/paymentStatus`, // 失敗
       CustomField1: String(oid),
     };
 

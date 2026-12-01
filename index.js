@@ -40,7 +40,8 @@ app.use(
       "https://petpet-shop-admin.zeabur.app",
       "http://127.0.0.1:5173",
       "http://localhost:5173",
-      "https://petpetshopfronted-production.up.railway.app/",
+      "https://petpetshopfronted-production.up.railway.app",
+      "https://petpetshopfrontedadmin-production.up.railway.app"
     ],
     // origin: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
